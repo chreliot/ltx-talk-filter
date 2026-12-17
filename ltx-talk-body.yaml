@@ -1,0 +1,12 @@
+# Pandoc defaults file: Markdown -> ltx-talk frames (body only, no preamble)
+# Usage: pandoc -d ltx-talk-body.yaml talk.md -o talk-body.tex
+# then \input{talk-body} in your own ltx-talk document, whose preamble
+# loads \usepackage{ltx-talk-pandoc}.
+to: latex
+standalone: false
+filters:
+  - ltx-talk.lua
+metadata:
+  # Your preamble loads talkthemetcolorbox, so use its alertblock and
+  # exampleblock. Set to false if a document doesn't load the theme.
+  tcolorbox-theme: true
